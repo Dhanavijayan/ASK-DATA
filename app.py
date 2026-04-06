@@ -50,227 +50,259 @@ load_dotenv()
 # ============================================================================
 
 # Custom CSS for modern UI
+# Custom CSS for modern UI
 def inject_custom_css():
     st.markdown("""
     <style>
-    /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-    
-    /* Global Styles */
-    * {
-        font-family: 'Inter', sans-serif;
+    /* ================================================================
+       DESIGN SYSTEM  —  Autonomous BI Suite Pro  (Production v4.0)
+       Enterprise dark theme. Clean, minimal, professional.
+       ================================================================ */
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+        --bg-base:       #0b0e14;
+        --bg-surface:    #12161f;
+        --bg-raised:     #181d28;
+        --bg-overlay:    rgba(18,22,31,0.85);
+        --border-subtle: rgba(255,255,255,0.05);
+        --border-default:rgba(255,255,255,0.08);
+        --border-focus:  rgba(99,102,241,0.45);
+        --text-primary:  #e2e8f0;
+        --text-secondary:#8892a4;
+        --text-muted:    #505869;
+        --accent:        #6366f1;
+        --accent-dim:    rgba(99,102,241,0.12);
+        --accent-hover:  #818cf8;
+        --green:         #22c55e;
+        --green-dim:     rgba(34,197,94,0.10);
+        --red:           #ef4444;
+        --red-dim:       rgba(239,68,68,0.10);
+        --amber:         #eab308;
+        --radius:        10px;
+        --radius-lg:     14px;
+        --shadow:        0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+        --shadow-lg:     0 4px 16px rgba(0,0,0,0.45);
+        --transition:    0.15s ease;
     }
-    
-    /* Main container */
-    .main {
-        padding: 0rem 1rem;
+
+    *, *::before, *::after { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .main { padding: 0 1.5rem; }
+    .stApp { background: var(--bg-base); color: var(--text-primary); }
+    #MainMenu, footer, header { visibility: hidden; }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes slideIn { from { transform:translateX(300px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-track { background:var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background:var(--text-muted); border-radius:99px; }
+    ::-webkit-scrollbar-thumb:hover { background:var(--text-secondary); }
+
+    /* ── Header ── */
+    .app-header {
+        background: var(--bg-surface); border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg); padding: 1.2rem 1.6rem; margin-bottom: 1.5rem;
+        display:flex; align-items:center; justify-content:space-between;
+        animation: fadeIn 0.35s ease both;
     }
-    
-    /* Custom metric cards */
+    .app-header-left { display:flex; align-items:center; gap:12px; }
+    .app-header-logo {
+        width:36px; height:36px; border-radius:9px;
+        background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+        display:flex; align-items:center; justify-content:center;
+        font-weight:800; font-size:0.85rem; color:white; flex-shrink:0;
+    }
+    .app-header h1 { color:var(--text-primary); margin:0; font-size:1.2rem; font-weight:700; letter-spacing:-0.3px; }
+    .app-header p { color:var(--text-secondary); margin:2px 0 0; font-size:0.78rem; }
+    .header-badge {
+        display:inline-block; background:var(--accent-dim); color:var(--accent-hover);
+        border:1px solid rgba(99,102,241,0.18); border-radius:5px;
+        padding:1px 7px; font-size:0.6rem; font-weight:600; letter-spacing:0.5px;
+        text-transform:uppercase; margin-left:8px; vertical-align:middle;
+    }
+    .header-right { display:flex; gap:6px; align-items:center; }
+    .header-chip {
+        background:var(--bg-raised); border:1px solid var(--border-subtle);
+        border-radius:7px; padding:5px 10px; font-size:0.72rem; font-weight:500; color:var(--text-secondary);
+    }
+    .header-chip .dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-right:5px; vertical-align:middle; }
+
+    /* ── KPI Cards ── */
     .metric-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 1.5rem;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        color: white;
-        margin: 0.5rem 0;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background:var(--bg-surface); border:1px solid var(--border-default);
+        border-radius:var(--radius-lg); padding:1.2rem 1.4rem; margin:0.4rem 0;
+        transition: border-color var(--transition); animation: fadeIn 0.4s ease both; position:relative;
     }
-    
-    .metric-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    .metric-card:hover { border-color: var(--accent); }
+    .metric-card .kpi-bar {
+        position:absolute; top:0; left:0; width:3px; height:100%;
+        border-radius: var(--radius-lg) 0 0 var(--radius-lg);
     }
-    
-    .metric-value {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin: 0.5rem 0;
-    }
-    
-    .metric-label {
-        font-size: 0.9rem;
-        font-weight: 500;
-        opacity: 0.9;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-    
-    .metric-delta {
-        font-size: 1rem;
-        font-weight: 600;
-        margin-top: 0.5rem;
-    }
-    
-    /* Glassmorphism cards */
+    .mc-blue .kpi-bar    { background:var(--accent); }
+    .mc-emerald .kpi-bar { background:var(--green); }
+    .mc-violet .kpi-bar  { background:#a78bfa; }
+    .mc-amber .kpi-bar   { background:var(--amber); }
+    .mc-rose .kpi-bar    { background:var(--red); }
+    .metric-value { font-size:1.65rem; font-weight:700; color:var(--text-primary); margin:4px 0 2px; letter-spacing:-0.5px; font-feature-settings:'tnum'; }
+    .metric-label { font-size:0.7rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.2px; }
+    .metric-delta { font-size:0.75rem; font-weight:500; margin-top:6px; color:var(--text-secondary); }
+    .metric-delta.positive { color:var(--green); }
+    .metric-delta.negative { color:var(--red); }
+
+    /* ── Cards ── */
     .glass-card {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 1.5rem;
-        margin: 1rem 0;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        background:var(--bg-surface); border:1px solid var(--border-default);
+        border-radius:var(--radius-lg); padding:1.4rem; margin:0.8rem 0;
+        box-shadow:var(--shadow); animation: fadeIn 0.35s ease both; color:var(--text-primary);
     }
-    
-    /* Professional gradient background */
-    .stApp {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    .glass-card:hover { border-color: rgba(255,255,255,0.12); }
+    .glass-card h2, .glass-card h3 { color:var(--text-primary); font-weight:600; }
+    .glass-card p, .glass-card li { color:var(--text-secondary); }
+
+    .feature-card {
+        background:var(--bg-surface); border:1px solid var(--border-default);
+        border-radius:var(--radius-lg); padding:1.4rem; animation: fadeIn 0.4s ease both;
+        color:var(--text-primary); transition: border-color var(--transition);
     }
-    
-    /* Dark mode support */
-    [data-theme="dark"] .metric-card {
-        background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+    .feature-card:hover { border-color: rgba(255,255,255,0.12); }
+    .feature-card h3 { color:var(--text-primary); font-size:1rem; font-weight:600; margin-bottom:0.7rem; }
+    .feature-card li { color:var(--text-secondary); padding:3px 0; font-size:0.85rem; }
+
+    .report-card {
+        background:var(--bg-surface); border:1px solid var(--border-default);
+        border-radius:var(--radius-lg); padding:1.4rem; text-align:center;
+        transition: border-color var(--transition); animation: fadeIn 0.4s ease both;
     }
-    
-    /* Button styles */
+    .report-card:hover { border-color: rgba(255,255,255,0.12); }
+    .report-card .report-icon { font-size:2rem; margin-bottom:0.6rem; display:block; filter:grayscale(0.3); }
+    .report-card h4 { color:var(--text-primary); font-weight:600; font-size:0.95rem; margin-bottom:0.3rem; }
+    .report-card p { color:var(--text-secondary); font-size:0.8rem; line-height:1.5; }
+
+    .ai-response {
+        background:var(--bg-surface); border:1px solid var(--border-default);
+        border-left:3px solid var(--accent); border-radius:var(--radius-lg);
+        padding:1.4rem; margin:0.8rem 0; color:var(--text-primary); animation: fadeIn 0.3s ease both;
+    }
+
+    /* ── Buttons ── */
     .stButton>button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        padding: 0.6rem 2rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }2E86DE 0%, #54A0FF
-    
-    .stButton>button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        background:var(--accent); color:white; border:none; border-radius:8px;
+        padding:0.5rem 1.3rem; font-weight:600; font-size:0.82rem; letter-spacing:0.2px;
+        transition: all var(--transition); box-shadow:none;
     }
-    
-    /* Sidebar styling */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    .stButton>button:hover { background:var(--accent-hover); box-shadow:var(--shadow); }
+    .stButton>button:active { transform:scale(0.98); }
+    .stButton>button[kind="primary"], .stButton>button[data-testid="stBaseButton-primary"] { background:var(--accent); }
+
+    .stDownloadButton>button {
+        background:var(--bg-raised); color:var(--text-primary);
+        border:1px solid var(--border-default); border-radius:8px; font-weight:500;
+        transition: all var(--transition);
     }
-    
-    [data-testid="stSidebar"] .stMarkdown {
-        color: #e2e8f0;
+    .stDownloadButton>button:hover { border-color:var(--accent); background:var(--accent-dim); }
+
+    /* ── Sidebar ── */
+    [data-testid="stSidebar"] { background:var(--bg-surface) !important; border-right:1px solid var(--border-subtle); }
+    [data-testid="stSidebar"] .stMarkdown { color:var(--text-secondary); }
+    [data-testid="stSidebar"] .stMarkdown h2 { font-size:0.9rem; font-weight:700; color:var(--text-primary); }
+    [data-testid="stSidebar"] .stMarkdown h3, [data-testid="stSidebar"] .stSubheader {
+        font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-top:0.6rem;
     }
-    
-    /* Toast notification */
-    .toast {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-        padding: 1rem 1.5rem;
-        border-radius: 10px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        z-index: 9999;
-        animation: slideIn 0.3s ease;
+    [data-testid="stSidebar"] hr { border:none; height:1px; background:var(--border-default); margin:0.8rem 0; }
+    [data-testid="stSidebar"] .stSelectbox label, [data-testid="stSidebar"] .stRadio label,
+    [data-testid="stSidebar"] .stDateInput label, [data-testid="stSidebar"] .stTextInput label,
+    [data-testid="stSidebar"] .stFileUploader label, [data-testid="stSidebar"] .stCheckbox label {
+        color:var(--text-secondary) !important; font-weight:500; font-size:0.8rem;
     }
-    
-    @keyframes slideIn {
-        from {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
+    [data-testid="stSidebar"] [data-testid="stMetric"] {
+        background:var(--bg-raised); border-radius:var(--radius); padding:0.6rem 0.8rem; border:1px solid var(--border-subtle);
     }
-    
-    /* Tab styling */
+
+    /* ── Tabs ── */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 2rem;
-        background: transparent;
+        gap:0; background:transparent; border-radius:0; padding:0; border:none;
+        border-bottom:1px solid var(--border-default);
     }
-    
     .stTabs [data-baseweb="tab"] {
-        background: transparent;
-        border-radius: 10px 10px 0 0;
-        padding: 1rem 2rem;
-        font-weight: 600;
-        color: #64748b;
-        transition: all 0.3s ease;
+        background:transparent; border-radius:0; padding:0.65rem 1.2rem;
+        font-weight:500; font-size:0.82rem; color:var(--text-muted); border:none;
+        border-bottom:2px solid transparent; transition: all var(--transition); white-space:nowrap;
     }
-    
+    .stTabs [data-baseweb="tab"]:hover { color:var(--text-secondary); }
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(135deg, #2E86DE 0%, #54A0FF 100%);
-        color: white;
+        background:transparent !important; color:var(--accent-hover) !important;
+        border-bottom:2px solid var(--accent) !important; box-shadow:none;
     }
-    
-    /* Chart container */
-    .chart-container {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 15px;
-        padding: 1rem;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        margin: 1rem 0;
+    .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
+
+    /* ── Section Headers ── */
+    .stMarkdown h2, .stSubheader { color:var(--text-primary) !important; font-weight:600; font-size:1.1rem; margin:1rem 0 0.5rem; }
+    .stMarkdown h3 { color:var(--text-primary); font-weight:600; font-size:0.95rem; }
+    .stMarkdown h4 { color:var(--text-secondary); font-weight:600; font-size:0.85rem; }
+
+    /* ── Inputs ── */
+    .stSelectbox > div > div, .stTextInput > div > div > input,
+    .stTextArea > div > div > textarea, .stDateInput > div > div > input {
+        background-color:var(--bg-raised) !important; border:1px solid var(--border-default) !important;
+        border-radius:8px !important; color:var(--text-primary) !important; transition: border-color var(--transition);
     }
-    
-    /* Loading animation */
-    .stSpinner > div {
-        border-top-color: #2E86DE !important;
+    .stSelectbox > div > div:focus-within, .stTextInput > div > div > input:focus,
+    .stTextArea > div > div > textarea:focus {
+        border-color:var(--border-focus) !important; box-shadow:0 0 0 2px rgba(99,102,241,0.12) !important;
     }
-    
-    /* Expander styling */
-    .streamlit-expanderHeader {
-        background: linear-gradient(90deg, #2E86DE20 0%, #54A0FF20 100%);
-        border-radius: 10px;
-        font-weight: 600;
+    .stSlider > div > div > div > div { background:var(--accent) !important; }
+
+    /* ── Metric ── */
+    [data-testid="stMetric"] { background:var(--bg-surface); border:1px solid var(--border-default); border-radius:var(--radius); padding:0.7rem 0.9rem; }
+    [data-testid="stMetricValue"] { color:var(--text-primary); font-weight:700; }
+    [data-testid="stMetricLabel"] { color:var(--text-secondary); }
+
+    /* ── Expander ── */
+    .streamlit-expanderHeader { background:var(--bg-raised) !important; border-radius:var(--radius) !important; font-weight:500; border:1px solid var(--border-default); color:var(--text-primary); }
+    .streamlit-expanderContent { background:var(--bg-surface); border:1px solid var(--border-default); border-top:none; border-radius:0 0 var(--radius) var(--radius); }
+    .stDataFrame { border-radius:var(--radius); overflow:hidden; border:1px solid var(--border-default); }
+    hr { border:none; height:1px; background:var(--border-default); margin:1rem 0; }
+    .stSpinner > div { border-top-color:var(--accent) !important; }
+
+    /* ── Toast ── */
+    .toast {
+        position:fixed; top:20px; right:20px; background:var(--bg-raised); color:var(--text-primary);
+        padding:0.7rem 1.2rem; border-radius:var(--radius); border:1px solid var(--border-default);
+        box-shadow:var(--shadow-lg); z-index:99999; animation:slideIn 0.3s ease-out; font-weight:500; font-size:0.82rem;
     }
-    
-    /* Alert boxes */
-    .alert-success {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-        padding: 1rem;
-        border-radius: 10px;
-        margin: 1rem 0;
-        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+
+    /* ── Status Pill ── */
+    .status-pill {
+        display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:6px;
+        font-size:0.7rem; font-weight:600; letter-spacing:0.3px;
     }
-    
-    .alert-warning {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-        color: white;
-        padding: 1rem;
-        border-radius: 10px;
-        margin: 1rem 0;
-        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    .status-pill.active { background:rgba(34,197,94,0.08); color:var(--green); border:1px solid rgba(34,197,94,0.12); }
+
+    /* ── Timeline ── */
+    .timeline-step { display:flex; align-items:flex-start; gap:12px; padding:8px 0; }
+    .timeline-num {
+        flex-shrink:0; width:26px; height:26px; border-radius:7px;
+        background:var(--accent-dim); color:var(--accent-hover); display:flex; align-items:center; justify-content:center;
+        font-weight:700; font-size:0.75rem; border:1px solid rgba(99,102,241,0.15);
     }
-    
-    .alert-info {
-        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-        color: white;
-        padding: 1rem;
-        border-radius: 10px;
-        margin: 1rem 0;
-        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-    }
-    
-    /* Hide default Streamlit elements */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    
-    /* Scrollbar styling */
-    ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
-    }
-    
-    ::-webkit-scrollbar-track {
-        background: #1e293b;
-    }
-    
-    ::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, #2E86DE 0%, #54A0FF 100%);
-        border-radius: 10px;
-    }
-    
-    ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(135deg, #54A0FF 0%, #2E86DE 100%);
+    .timeline-text { color:var(--text-secondary); font-size:0.85rem; line-height:1.5; padding-top:2px; }
+    .timeline-text strong { color:var(--text-primary); }
+
+    @media (max-width: 768px) {
+        .metric-value { font-size:1.3rem; }
+        .app-header h1 { font-size:1rem; }
+        .glass-card, .feature-card { padding:0.9rem; }
     }
     </style>
     """, unsafe_allow_html=True)
 
+
 st.set_page_config(
     page_title="Autonomous BI Suite Pro",
-    page_icon="📊",
+    page_icon="BI",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -350,7 +382,7 @@ def process_data(uploaded_file) -> pd.DataFrame:
         df = handle_missing_values(df)
         
         if duplicates_removed > 0:
-            show_toast(f"✓ Removed {duplicates_removed} duplicate rows", "success")
+            show_toast(f" Removed {duplicates_removed} duplicate rows", "success")
         
         return df
         
@@ -415,10 +447,10 @@ Return ONLY a JSON object mapping old names to new names:
         df = df.rename(columns=mapping)
         df = handle_duplicate_columns(df)
         
-        show_toast("✓ Column names normalized using AI", "success")
+        show_toast(" Column names normalized using AI", "success")
         
     except Exception as e:
-        st.warning(f"⚠️ AI normalization failed: {str(e)[:100]}")
+        st.warning(f"AI normalization failed: {str(e)[:100]}")
         df.columns = [col.strip().title().replace('_', ' ') for col in df.columns]
         df = handle_duplicate_columns(df)
     
@@ -979,11 +1011,11 @@ def export_to_pdf(df: pd.DataFrame, kpis: Dict[str, Any]) -> BytesIO:
     
     kpi_data = [
         ['Metric', 'Value'],
-        ['Total Revenue', f"${kpis['total_revenue']:,.2f}"],
-        ['Growth Rate', f"{kpis['growth_percent']:.1f}%"],
-        ['Avg Order Value', f"${kpis['avg_order_value']:,.2f}"],
-        ['Total Transactions', f"{kpis['total_transactions']:,}"],
-        ['Unique Customers', f"{kpis['unique_customers']:,}"]
+        [f"Total {kpis.get('value_label', 'Value')}", f"${kpis.get('total_value', 0):,.2f}"],
+        ['Growth Rate', f"{kpis.get('growth_percent', 0):.1f}%"],
+        [f"Avg {kpis.get('value_label', 'Value')}", f"${kpis.get('avg_value', 0):,.2f}"],
+        ['Total Records', f"{kpis.get('total_records', 0):,}"],
+        [f"Unique {kpis.get('entity_label', 'Entities')}", f"{kpis.get('unique_entities', 0):,}"]
     ]
     
     kpi_table = Table(kpi_data, colWidths=[3*inch, 2*inch])
@@ -1202,7 +1234,7 @@ def create_top_performers_chart(df: pd.DataFrame) -> go.Figure:
 def generate_prescriptive_insights(df: pd.DataFrame, user_question: str) -> str:
     """Use AI to generate prescriptive insights and action plans."""
     if not GROQ_API_KEY:
-        return "⚠️ Please set GROQ_API_KEY environment variable to enable AI insights."
+        return "Please set GROQ_API_KEY environment variable to enable AI insights."
     
     try:
         summary = f"""
@@ -1227,28 +1259,28 @@ USER QUESTION:
 
 FORMAT YOUR RESPONSE EXACTLY AS:
 
-**📊 Key Insights:**
+** Key Insights:**
 • [One clear data point - max 15 words]
 • [One clear data point - max 15 words]
 • [One clear data point - max 15 words]
 
-**🔍 Root Cause:**
+** Root Cause:**
 • [Primary driver - max 12 words]
 • [Secondary driver - max 12 words]
 
-**🎯 Action Plan:**
+** Action Plan:**
 1. **[Action Title]:** [Specific step - max 12 words]
 2. **[Action Title]:** [Specific step - max 12 words]
 3. **[Action Title]:** [Specific step - max 12 words]
 
-**💡 Expected Impact:**
+** Expected Impact:**
 [One sentence on business benefit - max 15 words]
 
-**⚠️ Watch Out For:**
+**Watch Out For:**
 [One risk to monitor - max 12 words]
 """
         
-        with st.spinner("🔍 Analyzing data and generating prescriptive insights..."):
+        with st.spinner(" Analyzing data and generating prescriptive insights..."):
             response = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",
                 messages=[
@@ -1260,7 +1292,7 @@ FORMAT YOUR RESPONSE EXACTLY AS:
             return response.choices[0].message.content
         
     except Exception as e:
-        return f"⚠️ Error generating insights: {str(e)}"
+        return f"Error generating insights: {str(e)}"
 
 # ============================================================================
 # ALERT SYSTEM
@@ -1302,13 +1334,13 @@ def display_alerts(alerts: List[Dict[str, str]]):
     for alert in alerts:
         alert_type = alert['type']
         if alert_type == 'success':
-            st.success(f"✅ **{alert['title']}:** {alert['message']}")
+            st.success(f"**{alert['title']}:** {alert['message']}")
         elif alert_type == 'warning':
-            st.warning(f"⚠️ **{alert['title']}:** {alert['message']}")
+            st.warning(f"**{alert['title']}:** {alert['message']}")
         elif alert_type == 'error':
-            st.error(f"🚨 **{alert['title']}:** {alert['message']}")
+            st.error(f"**{alert['title']}:** {alert['message']}")
         else:
-            st.info(f"ℹ️ **{alert['title']}:** {alert['message']}")
+            st.info(f"**{alert['title']}:** {alert['message']}")
 
 # ============================================================================
 # MAIN APPLICATION
@@ -1317,11 +1349,20 @@ def display_alerts(alerts: List[Dict[str, str]]):
 def main():
     """Main application entry point."""
     
-    # Header with gradient
+    # Header
     st.markdown("""
-    <div style="background: linear-gradient(135deg, #2E86DE 0%, #54A0FF 100%); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
-        <h1 style="color: white; margin: 0; font-size: 2.5rem;">📊 Autonomous BI Suite Pro</h1>
-        <p style="color: rgba(255,255,255,0.9); margin: 0.5rem 0 0 0; font-size: 1.2rem;">Executive Dashboard with Advanced Analytics & AI</p>
+    <div class="app-header">
+        <div class="app-header-left">
+            <div class="app-header-logo">BI</div>
+            <div>
+                <h1>Autonomous BI Suite <span class="header-badge">Pro</span></h1>
+                <p>Executive Dashboard &amp; Advanced Analytics</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-chip"><span class="dot"></span>Connected</div>
+            <div class="header-chip">v2.0</div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
     
@@ -1335,8 +1376,8 @@ def main():
     if 'dark_mode' not in st.session_state:
         st.session_state.dark_mode = False
     # Fixed professional color scheme
-    st.session_state.primary_color = '#2E86DE'  # Professional Blue
-    st.session_state.secondary_color = '#54A0FF'  # Light Blue
+    st.session_state.primary_color = '#6366f1'  # Professional Blue
+    st.session_state.secondary_color = '#818cf8'  # Light Blue
     if 'dataset_type' not in st.session_state:
         st.session_state.dataset_type = 'auto'
     if 'numeric_col' not in st.session_state:
@@ -1347,18 +1388,21 @@ def main():
     # Sidebar
     with st.sidebar:
         st.markdown("""
-        <div style="text-align: center; padding: 1rem;">
-            <h2 style="color: #e2e8f0;">🔧 Control Panel</h2>
+        <div style="padding: 0.6rem 0.2rem 0.3rem;">
+            <h2 style="color: var(--text-primary); font-weight: 700; font-size: 0.95rem; margin: 0;">Control Panel</h2>
+            <div style="margin-top: 5px;">
+                <span class="status-pill active"><span class="dot" style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#22c55e;margin-right:4px;vertical-align:middle;"></span>Connected</span>
+            </div>
         </div>
         """, unsafe_allow_html=True)
         
         # Dark mode toggle
-        st.session_state.dark_mode = st.checkbox("🌙 Dark Mode", value=st.session_state.dark_mode)
+        st.session_state.dark_mode = st.checkbox(" Dark Mode", value=st.session_state.dark_mode)
         
         st.markdown("---")
         
         # Data Upload
-        st.subheader("📁 Data Source")
+        st.subheader("Data Source")
         
         data_source = st.radio("Select data source:", ["Upload File", "Use Sample Data"])
         
@@ -1370,25 +1414,25 @@ def main():
             )
             
             if uploaded_file is not None:
-                if st.session_state.original_df is None or st.button("🔄 Reload Data"):
+                if st.session_state.original_df is None or st.button("Reload Data"):
                     with st.spinner("Processing data..."):
                         df = process_data(uploaded_file)
                         if df is not None:
                             st.session_state.original_df = df
                             st.session_state.processed_df = df
-                            st.success("✅ Data loaded successfully!")
+                            st.success("Data loaded successfully!")
         else:
-            if st.button("🎲 Load Sample Data") or st.session_state.original_df is None:
+            if st.button("Load Sample Data") or st.session_state.original_df is None:
                 with st.spinner("Generating sample data..."):
                     df = generate_sample_data()
                     st.session_state.original_df = df
                     st.session_state.processed_df = df
-                    st.success("✅ Sample data loaded!")
+                    st.success("Sample data loaded!")
         
         # Filters
         if st.session_state.processed_df is not None:
             st.markdown("---")
-            st.subheader("📊 Dataset Configuration")
+            st.subheader("Dataset Configuration")
             
             df = st.session_state.original_df.copy()
             
@@ -1427,7 +1471,7 @@ def main():
             )
             
             st.markdown("---")
-            st.subheader("🎛️ Global Filters")
+            st.subheader("Global Filters")
             
             df = st.session_state.original_df.copy()
             
@@ -1460,11 +1504,11 @@ def main():
             st.session_state.processed_df = df
             
             st.markdown("---")
-            st.metric("📊 Filtered Records", f"{len(df):,}")
+            st.metric("Filtered Records", f"{len(df):,}")
             
             # Save/Load Filters
             st.markdown("---")
-            st.subheader("💾 Saved Filters")
+            st.subheader("Saved Filters")
             
             filter_name = st.text_input("Filter Name", key="filter_name")
             if st.button("Save Current Filters"):
@@ -1486,17 +1530,17 @@ def main():
         
         # Tabs
         tab1, tab2, tab3, tab4, tab5 = st.tabs([
-            "📈 Dashboard",
-            "🎯 Advanced Analytics",
-            "🔮 Forecasting",
-            "📊 Reports",
-            "🤖 AI Insights"
+            "Dashboard",
+            "Advanced Analytics",
+            "Forecasting",
+            "Reports",
+            "AI Insights"
         ])
         
         # Tab 1: Dashboard
         with tab1:
             # KPIs
-            st.subheader("📈 Key Performance Indicators")
+            st.subheader("Key Performance Indicators")
             kpis = calculate_kpis(df)
             
             # Check and display alerts
@@ -1508,15 +1552,15 @@ def main():
             
             with col1:
                 st.markdown(f"""
-                <div class="metric-card" style="background: linear-gradient(135deg, {st.session_state.primary_color} 0%, {st.session_state.secondary_color} 100%);">
+                <div class="metric-card mc-blue"><div class="kpi-bar"></div>
                     <div class="metric-label">Total {kpis['value_label']}</div>
                     <div class="metric-value">{kpis['total_value']:,.2f}</div>
-                    <div class="metric-delta">💰 Primary KPI</div>
+                    <div class="metric-delta">Primary KPI</div>
                 </div>
                 """, unsafe_allow_html=True)
             
             with col2:
-                delta_color = "🟢" if kpis['growth_percent'] > 0 else "🔴"
+                delta_color = "Pos" if kpis['growth_percent'] > 0 else "Neg"
                 # Create lighter version for second gradient
                 import colorsys
                 def adjust_color_lightness(hex_color, factor=1.2):
@@ -1532,7 +1576,7 @@ def main():
                 color2_end = adjust_color_lightness(st.session_state.secondary_color, 0.9)
                 
                 st.markdown(f"""
-                <div class="metric-card" style="background: linear-gradient(135deg, {color2_start} 0%, {color2_end} 100%);">
+                <div class="metric-card mc-emerald"><div class="kpi-bar"></div>
                     <div class="metric-label">Growth Rate</div>
                     <div class="metric-value">{kpis['growth_percent']:.1f}%</div>
                     <div class="metric-delta">{delta_color} Period Growth</div>
@@ -1541,26 +1585,26 @@ def main():
             
             with col3:
                 st.markdown(f"""
-                <div class="metric-card" style="background: linear-gradient(135deg, {adjust_color_lightness(st.session_state.primary_color, 1.1)} 0%, {adjust_color_lightness(st.session_state.secondary_color, 1.2)} 100%);">
+                <div class="metric-card mc-violet"><div class="kpi-bar"></div>
                     <div class="metric-label">Avg {kpis['value_label']}</div>
                     <div class="metric-value">{kpis['avg_value']:,.2f}</div>
-                    <div class="metric-delta">📊 Per Record</div>
+                    <div class="metric-delta">Per Record</div>
                 </div>
                 """, unsafe_allow_html=True)
             
             with col4:
                 st.markdown(f"""
-                <div class="metric-card" style="background: linear-gradient(135deg, {adjust_color_lightness(st.session_state.primary_color, 0.9)} 0%, {adjust_color_lightness(st.session_state.secondary_color, 1.1)} 100%);">
+                <div class="metric-card mc-amber"><div class="kpi-bar"></div>
                     <div class="metric-label">Total Records</div>
                     <div class="metric-value">{kpis['total_records']:,}</div>
-                    <div class="metric-delta">📋 Count</div>
+                    <div class="metric-delta">Dataset Size</div>
                 </div>
                 """, unsafe_allow_html=True)
             
             st.markdown("<br>", unsafe_allow_html=True)
             
             # Period Comparison
-            st.subheader("📊 Period Comparison")
+            st.subheader("Period Comparison")
             comparison_period = st.select_slider(
                 "Compare to:",
                 options=['month', 'quarter', 'year'],
@@ -1590,7 +1634,7 @@ def main():
             st.markdown("---")
             
             # Charts
-            st.subheader("📊 Visual Analytics")
+            st.subheader("Visual Analytics")
             
             col1, col2 = st.columns(2)
             
@@ -1618,7 +1662,7 @@ def main():
         
         # Tab 2: Advanced Analytics
         with tab2:
-            st.subheader("🎯 Advanced Analytics")
+            st.subheader("Advanced Analytics")
             
             analytics_type = st.selectbox(
                 "Select Analysis Type:",
@@ -1626,7 +1670,7 @@ def main():
             )
             
             if analytics_type == "RFM Analysis":
-                st.markdown("### 📊 RFM (Recency, Frequency, Monetary) Analysis")
+                st.markdown("### RFM (Recency, Frequency, Monetary) Analysis")
                 rfm_df = calculate_rfm(df)
                 
                 if not rfm_df.empty:
@@ -1646,7 +1690,7 @@ def main():
                         )
                         st.plotly_chart(fig, use_container_width=True)
                     
-                    st.markdown("#### 💡 Insights:")
+                    st.markdown("#### Insights:")
                     st.markdown(f"""
                     - **Champions**: {len(rfm_df[rfm_df['Segment']=='Champions'])} customers (highest value)
                     - **At Risk**: {len(rfm_df[rfm_df['Segment']=='At Risk'])} customers (need attention)
@@ -1656,7 +1700,7 @@ def main():
                     st.info("RFM analysis requires customer and transaction data.")
             
             elif analytics_type == "Customer Lifetime Value":
-                st.markdown("### 💰 Customer Lifetime Value Analysis")
+                st.markdown("### Customer Lifetime Value Analysis")
                 clv_df = calculate_customer_lifetime_value(df)
                 
                 if not clv_df.empty:
@@ -1684,7 +1728,7 @@ def main():
                     st.info("CLV analysis requires customer and transaction data.")
             
             elif analytics_type == "Cohort Analysis":
-                st.markdown("### 📅 Cohort Retention Analysis")
+                st.markdown("### Cohort Retention Analysis")
                 cohort_df = perform_cohort_analysis(df)
                 
                 if not cohort_df.empty:
@@ -1697,7 +1741,7 @@ def main():
                     )
                     st.plotly_chart(fig, use_container_width=True)
                     
-                    st.markdown("#### 💡 How to Read:")
+                    st.markdown("#### How to Read:")
                     st.markdown("""
                     - **Rows**: Customer acquisition cohorts (by month)
                     - **Columns**: Periods after acquisition
@@ -1707,7 +1751,7 @@ def main():
                     st.info("Cohort analysis requires customer and transaction date data.")
             
             elif analytics_type == "Anomaly Detection":
-                st.markdown("### 🚨 Anomaly Detection")
+                st.markdown("### Anomaly Detection")
                 
                 sensitivity = st.slider("Sensitivity (Z-Score)", 1.0, 3.0, 2.0, 0.5)
                 anomalies_df = detect_anomalies(df, sensitivity)
@@ -1729,15 +1773,15 @@ def main():
                     
                     st.dataframe(anomalies_df, use_container_width=True)
                 else:
-                    st.success("✅ No significant anomalies detected!")
+                    st.success("No significant anomalies detected!")
         
         # Tab 3: Forecasting
         with tab3:
-            st.subheader("🔮 Revenue Forecasting")
+            st.subheader("Revenue Forecasting")
             
             forecast_days = st.slider("Forecast Period (days)", 7, 90, 30)
             
-            if st.button("🚀 Generate Forecast", type="primary"):
+            if st.button("Generate Forecast", type="primary"):
                 with st.spinner("Building forecast model..."):
                     forecast_df, forecast_fig = forecast_revenue(df, forecast_days)
                     
@@ -1745,13 +1789,13 @@ def main():
                         st.plotly_chart(forecast_fig, use_container_width=True)
                         
                         if not forecast_df.empty:
-                            st.markdown("### 📊 Forecast Data")
+                            st.markdown("### Forecast Data")
                             st.dataframe(forecast_df, use_container_width=True)
                             
                             # Download forecast
                             csv = forecast_df.to_csv(index=False)
                             st.download_button(
-                                label="📥 Download Forecast CSV",
+                                label="Download Forecast CSV",
                                 data=csv,
                                 file_name=f"forecast_{datetime.now().strftime('%Y%m%d')}.csv",
                                 mime="text/csv"
@@ -1761,9 +1805,9 @@ def main():
         
         # Tab 4: Reports
         with tab4:
-            st.subheader("📊 Export Reports")
+            st.subheader("Export Reports")
             
-            st.markdown("### 📥 Download Options")
+            st.markdown("###  Download Options")
             
             col1, col2 = st.columns(2)
             
@@ -1771,13 +1815,13 @@ def main():
                 st.markdown("#### Excel Report")
                 st.markdown("Comprehensive report with KPIs, data, and statistics")
                 
-                if st.button("📊 Generate Excel Report", key="excel"):
+                if st.button("Generate Excel Report", key="excel"):
                     with st.spinner("Generating Excel report..."):
                         kpis = calculate_kpis(df)
                         excel_file = export_to_excel(df, kpis)
                         
                         st.download_button(
-                            label="📥 Download Excel",
+                            label="Download Excel",
                             data=excel_file,
                             file_name=f"bi_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx",
                             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -1789,14 +1833,14 @@ def main():
                 st.markdown("Executive summary with key metrics")
                 
                 if REPORTLAB_AVAILABLE:
-                    if st.button("📄 Generate PDF Report", key="pdf"):
+                    if st.button("Generate PDF Report", key="pdf"):
                         with st.spinner("Generating PDF report..."):
                             kpis = calculate_kpis(df)
                             pdf_file = export_to_pdf(df, kpis)
                             
                             if pdf_file:
                                 st.download_button(
-                                    label="📥 Download PDF",
+                                    label="Download PDF",
                                     data=pdf_file,
                                     file_name=f"bi_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf",
                                     mime="application/pdf"
@@ -1807,11 +1851,11 @@ def main():
             
             st.markdown("---")
             
-            st.markdown("### 📋 Data Export")
+            st.markdown("###  Data Export")
             
             csv = df.to_csv(index=False)
             st.download_button(
-                label="📥 Download Filtered Data (CSV)",
+                label="Download Filtered Data (CSV)",
                 data=csv,
                 file_name=f"filtered_data_{datetime.now().strftime('%Y%m%d')}.csv",
                 mime="text/csv"
@@ -1819,17 +1863,17 @@ def main():
         
         # Tab 5: AI Insights
         with tab5:
-            st.subheader("🤖 AI-Powered Insights")
+            st.subheader("AI-Powered Insights")
             
             st.markdown("""
             <div class="glass-card">
-                <h3>💡 Ask Questions About Your Data</h3>
+                <h3>Ask Questions About Your Data</h3>
                 <p>Get AI-powered prescriptive recommendations and actionable insights.</p>
             </div>
             """, unsafe_allow_html=True)
             
             # Quick Questions
-            st.markdown("#### 🎯 Quick Questions")
+            st.markdown("#### Quick Questions")
             quick_questions = [
                 "Why is revenue declining in certain categories?",
                 "What factors drive high-value transactions?",
@@ -1850,12 +1894,12 @@ def main():
                 user_question = quick_question
                 st.info(f"Selected: {user_question}")
             
-            if st.button("🔍 Generate AI Insights", type="primary", key="ai_insights"):
+            if st.button("Generate AI Insights", type="primary", key="ai_insights"):
                 if user_question and user_question != "Custom Question...":
                     insights = generate_prescriptive_insights(df, user_question)
                     
                     st.markdown("---")
-                    st.markdown("### 💡 AI-Generated Insights")
+                    st.markdown("### AI-Generated Insights")
                     st.markdown(f"""
                     <div class="glass-card">
                         {insights}
@@ -1865,14 +1909,14 @@ def main():
                     st.warning("Please enter a question first.")
             
             # Data Preview
-            with st.expander("📋 View Current Data"):
+            with st.expander("View Current Data"):
                 st.dataframe(df, use_container_width=True)
     
     else:
         # Welcome Screen
         st.markdown("""
         <div class="glass-card" style="text-align: center; padding: 3rem;">
-            <h2>👋 Welcome to Autonomous BI Suite Pro</h2>
+            <h2> Welcome to Autonomous BI Suite Pro</h2>
             <p style="font-size: 1.2rem; margin-top: 1rem;">
                 Your comprehensive business intelligence platform with AI-powered analytics
             </p>
@@ -1884,15 +1928,15 @@ def main():
         with col1:
             st.markdown("""
             <div class="glass-card">
-                <h3>🚀 Core Features</h3>
+                <h3>Core Features</h3>
                 <ul>
-                    <li>🤖 AI-Powered Data Processing</li>
-                    <li>📊 Dynamic KPI Dashboard</li>
-                    <li>📈 Interactive Visualizations</li>
-                    <li>🔄 Period Comparisons (YoY, MoM)</li>
-                    <li>🎯 Prescriptive Analytics</li>
-                    <li>💾 Saved Filter Presets</li>
-                    <li>🚨 Automated Alerts</li>
+                    <li>AI-powered data processing</li>
+                    <li>Dynamic KPI dashboard</li>
+                    <li>Interactive visualizations</li>
+                    <li>Period comparisons (YoY, MoM)</li>
+                    <li>Prescriptive analytics</li>
+                    <li>Saved filter presets</li>
+                    <li>Automated alerts</li>
                 </ul>
             </div>
             """, unsafe_allow_html=True)
@@ -1900,22 +1944,22 @@ def main():
         with col2:
             st.markdown("""
             <div class="glass-card">
-                <h3>🎯 Advanced Analytics</h3>
+                <h3>Advanced Analytics</h3>
                 <ul>
-                    <li>📊 RFM Customer Segmentation</li>
-                    <li>💰 Customer Lifetime Value</li>
-                    <li>📅 Cohort Analysis</li>
-                    <li>🚨 Anomaly Detection</li>
-                    <li>🔮 Revenue Forecasting</li>
-                    <li>📄 PDF/Excel Export</li>
-                    <li>🤖 AI-Powered Insights</li>
+                    <li>RFM customer segmentation</li>
+                    <li>Customer lifetime value</li>
+                    <li>Cohort analysis</li>
+                    <li>Anomaly Detection</li>
+                    <li>Revenue Forecasting</li>
+                    <li>PDF / Excel export</li>
+                    <li>AI-Powered Insights</li>
                 </ul>
             </div>
             """, unsafe_allow_html=True)
         
         st.markdown("""
         <div class="glass-card" style="margin-top: 2rem;">
-            <h3>🎬 Getting Started</h3>
+            <h3>Getting Started</h3>
             <ol style="font-size: 1.1rem; line-height: 2;">
                 <li><strong>Upload Data</strong> or use sample data from the sidebar</li>
                 <li><strong>Apply Filters</strong> to focus on specific segments</li>
