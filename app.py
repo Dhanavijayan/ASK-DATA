@@ -51,24 +51,15 @@ load_dotenv()
 
 # Custom CSS for modern UI
 # Custom CSS for modern UI
-def inject_custom_css():
-    st.markdown("""
-    <style>
-    /* ================================================================
-       DESIGN SYSTEM  —  Autonomous BI Suite Pro  (Production v4.0)
-       Enterprise dark theme. Clean, minimal, professional.
-       ================================================================ */
-
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
-
-    :root {
+def inject_custom_css(dark_mode: bool = False):
+    theme_vars = """
         --bg-base:       #0b0e14;
         --bg-surface:    #12161f;
         --bg-raised:     #181d28;
         --bg-overlay:    rgba(18,22,31,0.85);
         --border-subtle: rgba(255,255,255,0.05);
         --border-default:rgba(255,255,255,0.08);
+        --border-hover:  rgba(255,255,255,0.14);
         --border-focus:  rgba(99,102,241,0.45);
         --text-primary:  #e2e8f0;
         --text-secondary:#8892a4;
@@ -86,216 +77,331 @@ def inject_custom_css():
         --shadow:        0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
         --shadow-lg:     0 4px 16px rgba(0,0,0,0.45);
         --transition:    0.15s ease;
-    }
+    """ if dark_mode else """
+        --bg-base:       #f8fafc;
+        --bg-surface:    #ffffff;
+        --bg-raised:     #f1f5f9;
+        --bg-overlay:    rgba(255,255,255,0.92);
+        --border-subtle: rgba(15,23,42,0.06);
+        --border-default:rgba(15,23,42,0.12);
+        --border-hover:  rgba(15,23,42,0.22);
+        --border-focus:  rgba(99,102,241,0.50);
+        --text-primary:  #0f172a;
+        --text-secondary:#475569;
+        --text-muted:    #64748b;
+        --accent:        #6366f1;
+        --accent-dim:    rgba(99,102,241,0.10);
+        --accent-hover:  #4f46e5;
+        --green:         #16a34a;
+        --green-dim:     rgba(22,163,74,0.10);
+        --red:           #dc2626;
+        --red-dim:       rgba(220,38,38,0.10);
+        --amber:         #d97706;
+        --radius:        10px;
+        --radius-lg:     14px;
+        --shadow:        0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+        --shadow-lg:     0 4px 16px rgba(15,23,42,0.12);
+        --transition:    0.15s ease;
+    """
 
-    *, *::before, *::after { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    .main { padding: 0 1.5rem; }
-    .stApp { background: var(--bg-base); color: var(--text-primary); }
-    #MainMenu, footer, header { visibility: hidden; }
+    st.markdown(f"""
+    <style>
+    /* ================================================================
+       DESIGN SYSTEM  —  Autonomous BI Suite Pro  (Production v4.0)
+       Clean, minimal, professional light & dark theme support.
+       ================================================================ */
 
-    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-    @keyframes slideIn { from { transform:translateX(300px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
-    ::-webkit-scrollbar { width:6px; height:6px; }
-    ::-webkit-scrollbar-track { background:var(--bg-base); }
-    ::-webkit-scrollbar-thumb { background:var(--text-muted); border-radius:99px; }
-    ::-webkit-scrollbar-thumb:hover { background:var(--text-secondary); }
+    :root {{
+        {theme_vars}
+    }}
+
+    *, *::before, *::after {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }}
+    .main {{ padding: 0 1.5rem; }}
+    .stApp {{ background: var(--bg-base); color: var(--text-primary); }}
+    #MainMenu, footer, [data-testid="stToolbarActions"], [data-testid="stStatusWidget"], [data-testid="stDecoration"] {{ visibility: hidden; }}
+    [data-testid="stHeader"] {{
+        background: transparent !important;
+        pointer-events: none;
+    }}
+    [data-testid="stHeader"] button,
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stSidebarCollapseButton"] {{
+        pointer-events: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stExpandSidebarButton"] button,
+    [data-testid="stSidebarCollapseButton"] button {{
+        background: var(--bg-raised) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-default) !important;
+        border-radius: 8px !important;
+        box-shadow: var(--shadow) !important;
+    }}
+    [data-testid="stExpandSidebarButton"] button:hover,
+    [data-testid="stSidebarCollapseButton"] button:hover {{
+        border-color: var(--accent) !important;
+        color: var(--accent-hover) !important;
+    }}
+    [data-testid="stExpandSidebarButton"] svg,
+    [data-testid="stExpandSidebarButton"] span,
+    [data-testid="stSidebarCollapseButton"] svg,
+    [data-testid="stSidebarCollapseButton"] span {{
+        color: var(--text-primary) !important;
+        fill: currentColor !important;
+    }}
+
+    @keyframes fadeIn {{ from {{ opacity:0; transform:translateY(8px); }} to {{ opacity:1; transform:translateY(0); }} }}
+    @keyframes slideIn {{ from {{ transform:translateX(300px); opacity:0; }} to {{ transform:translateX(0); opacity:1; }} }}
+
+    ::-webkit-scrollbar {{ width:6px; height:6px; }}
+    ::-webkit-scrollbar-track {{ background:var(--bg-base); }}
+    ::-webkit-scrollbar-thumb {{ background:var(--text-muted); border-radius:99px; }}
+    ::-webkit-scrollbar-thumb:hover {{ background:var(--text-secondary); }}
 
     /* ── Header ── */
-    .app-header {
+    .app-header {{
         background: var(--bg-surface); border: 1px solid var(--border-default);
         border-radius: var(--radius-lg); padding: 1.2rem 1.6rem; margin-bottom: 1.5rem;
         display:flex; align-items:center; justify-content:space-between;
         animation: fadeIn 0.35s ease both;
-    }
-    .app-header-left { display:flex; align-items:center; gap:12px; }
-    .app-header-logo {
+        box-shadow: var(--shadow);
+    }}
+    .app-header-left {{ display:flex; align-items:center; gap:12px; }}
+    .app-header-logo {{
         width:36px; height:36px; border-radius:9px;
         background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
         display:flex; align-items:center; justify-content:center;
         font-weight:800; font-size:0.85rem; color:white; flex-shrink:0;
-    }
-    .app-header h1 { color:var(--text-primary); margin:0; font-size:1.2rem; font-weight:700; letter-spacing:-0.3px; }
-    .app-header p { color:var(--text-secondary); margin:2px 0 0; font-size:0.78rem; }
-    .header-badge {
+    }}
+    .app-header h1 {{ color:var(--text-primary); margin:0; font-size:1.2rem; font-weight:700; letter-spacing:-0.3px; }}
+    .app-header p {{ color:var(--text-secondary); margin:2px 0 0; font-size:0.78rem; }}
+    .header-badge {{
         display:inline-block; background:var(--accent-dim); color:var(--accent-hover);
         border:1px solid rgba(99,102,241,0.18); border-radius:5px;
         padding:1px 7px; font-size:0.6rem; font-weight:600; letter-spacing:0.5px;
         text-transform:uppercase; margin-left:8px; vertical-align:middle;
-    }
-    .header-right { display:flex; gap:6px; align-items:center; }
-    .header-chip {
+    }}
+    .header-right {{ display:flex; gap:6px; align-items:center; }}
+    .header-chip {{
         background:var(--bg-raised); border:1px solid var(--border-subtle);
         border-radius:7px; padding:5px 10px; font-size:0.72rem; font-weight:500; color:var(--text-secondary);
-    }
-    .header-chip .dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-right:5px; vertical-align:middle; }
+    }}
+    .header-chip .dot {{ display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-right:5px; vertical-align:middle; }}
 
     /* ── KPI Cards ── */
-    .metric-card {
+    .metric-card {{
         background:var(--bg-surface); border:1px solid var(--border-default);
         border-radius:var(--radius-lg); padding:1.2rem 1.4rem; margin:0.4rem 0;
         transition: border-color var(--transition); animation: fadeIn 0.4s ease both; position:relative;
-    }
-    .metric-card:hover { border-color: var(--accent); }
-    .metric-card .kpi-bar {
+        box-shadow: var(--shadow);
+    }}
+    .metric-card:hover {{ border-color: var(--accent); }}
+    .metric-card .kpi-bar {{
         position:absolute; top:0; left:0; width:3px; height:100%;
         border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-    }
-    .mc-blue .kpi-bar    { background:var(--accent); }
-    .mc-emerald .kpi-bar { background:var(--green); }
-    .mc-violet .kpi-bar  { background:#a78bfa; }
-    .mc-amber .kpi-bar   { background:var(--amber); }
-    .mc-rose .kpi-bar    { background:var(--red); }
-    .metric-value { font-size:1.65rem; font-weight:700; color:var(--text-primary); margin:4px 0 2px; letter-spacing:-0.5px; font-feature-settings:'tnum'; }
-    .metric-label { font-size:0.7rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.2px; }
-    .metric-delta { font-size:0.75rem; font-weight:500; margin-top:6px; color:var(--text-secondary); }
-    .metric-delta.positive { color:var(--green); }
-    .metric-delta.negative { color:var(--red); }
+    }}
+    .mc-blue .kpi-bar    {{ background:var(--accent); }}
+    .mc-emerald .kpi-bar {{ background:var(--green); }}
+    .mc-violet .kpi-bar  {{ background:#a78bfa; }}
+    .mc-amber .kpi-bar   {{ background:var(--amber); }}
+    .mc-rose .kpi-bar    {{ background:var(--red); }}
+    .metric-value {{ font-size:1.65rem; font-weight:700; color:var(--text-primary); margin:4px 0 2px; letter-spacing:-0.5px; font-feature-settings:'tnum'; }}
+    .metric-label {{ font-size:0.7rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.2px; }}
+    .metric-delta {{ font-size:0.75rem; font-weight:500; margin-top:6px; color:var(--text-secondary); }}
+    .metric-delta.positive {{ color:var(--green); }}
+    .metric-delta.negative {{ color:var(--red); }}
 
     /* ── Cards ── */
-    .glass-card {
+    .glass-card {{
         background:var(--bg-surface); border:1px solid var(--border-default);
         border-radius:var(--radius-lg); padding:1.4rem; margin:0.8rem 0;
         box-shadow:var(--shadow); animation: fadeIn 0.35s ease both; color:var(--text-primary);
-    }
-    .glass-card:hover { border-color: rgba(255,255,255,0.12); }
-    .glass-card h2, .glass-card h3 { color:var(--text-primary); font-weight:600; }
-    .glass-card p, .glass-card li { color:var(--text-secondary); }
+    }}
+    .glass-card:hover {{ border-color: var(--border-hover); }}
+    .glass-card h2, .glass-card h3 {{ color:var(--text-primary); font-weight:600; }}
+    .glass-card p, .glass-card li {{ color:var(--text-secondary); }}
 
-    .feature-card {
+    .feature-card {{
         background:var(--bg-surface); border:1px solid var(--border-default);
         border-radius:var(--radius-lg); padding:1.4rem; animation: fadeIn 0.4s ease both;
         color:var(--text-primary); transition: border-color var(--transition);
-    }
-    .feature-card:hover { border-color: rgba(255,255,255,0.12); }
-    .feature-card h3 { color:var(--text-primary); font-size:1rem; font-weight:600; margin-bottom:0.7rem; }
-    .feature-card li { color:var(--text-secondary); padding:3px 0; font-size:0.85rem; }
+        box-shadow: var(--shadow);
+    }}
+    .feature-card:hover {{ border-color: var(--border-hover); }}
+    .feature-card h3 {{ color:var(--text-primary); font-size:1rem; font-weight:600; margin-bottom:0.7rem; }}
+    .feature-card li {{ color:var(--text-secondary); padding:3px 0; font-size:0.85rem; }}
 
-    .report-card {
+    .report-card {{
         background:var(--bg-surface); border:1px solid var(--border-default);
         border-radius:var(--radius-lg); padding:1.4rem; text-align:center;
         transition: border-color var(--transition); animation: fadeIn 0.4s ease both;
-    }
-    .report-card:hover { border-color: rgba(255,255,255,0.12); }
-    .report-card .report-icon { font-size:2rem; margin-bottom:0.6rem; display:block; filter:grayscale(0.3); }
-    .report-card h4 { color:var(--text-primary); font-weight:600; font-size:0.95rem; margin-bottom:0.3rem; }
-    .report-card p { color:var(--text-secondary); font-size:0.8rem; line-height:1.5; }
+        box-shadow: var(--shadow);
+    }}
+    .report-card:hover {{ border-color: var(--border-hover); }}
+    .report-card .report-icon {{ font-size:2rem; margin-bottom:0.6rem; display:block; filter:grayscale(0.3); }}
+    .report-card h4 {{ color:var(--text-primary); font-weight:600; font-size:0.95rem; margin-bottom:0.3rem; }}
+    .report-card p {{ color:var(--text-secondary); font-size:0.8rem; line-height:1.5; }}
 
-    .ai-response {
+    .ai-response {{
         background:var(--bg-surface); border:1px solid var(--border-default);
         border-left:3px solid var(--accent); border-radius:var(--radius-lg);
         padding:1.4rem; margin:0.8rem 0; color:var(--text-primary); animation: fadeIn 0.3s ease both;
-    }
+    }}
 
     /* ── Buttons ── */
-    .stButton>button {
+    .stButton>button {{
         background:var(--accent); color:white; border:none; border-radius:8px;
         padding:0.5rem 1.3rem; font-weight:600; font-size:0.82rem; letter-spacing:0.2px;
         transition: all var(--transition); box-shadow:none;
-    }
-    .stButton>button:hover { background:var(--accent-hover); box-shadow:var(--shadow); }
-    .stButton>button:active { transform:scale(0.98); }
-    .stButton>button[kind="primary"], .stButton>button[data-testid="stBaseButton-primary"] { background:var(--accent); }
+    }}
+    .stButton>button:hover {{ background:var(--accent-hover); box-shadow:var(--shadow); }}
+    .stButton>button:active {{ transform:scale(0.98); }}
+    .stButton>button[kind="primary"], .stButton>button[data-testid="stBaseButton-primary"] {{ background:var(--accent); color:white; }}
 
-    .stDownloadButton>button {
+    .stDownloadButton>button {{
         background:var(--bg-raised); color:var(--text-primary);
         border:1px solid var(--border-default); border-radius:8px; font-weight:500;
         transition: all var(--transition);
-    }
-    .stDownloadButton>button:hover { border-color:var(--accent); background:var(--accent-dim); }
+    }}
+    .stDownloadButton>button:hover {{ border-color:var(--accent); background:var(--accent-dim); }}
 
     /* ── Sidebar ── */
-    [data-testid="stSidebar"] { background:var(--bg-surface) !important; border-right:1px solid var(--border-subtle); }
-    [data-testid="stSidebar"] .stMarkdown { color:var(--text-secondary); }
-    [data-testid="stSidebar"] .stMarkdown h2 { font-size:0.9rem; font-weight:700; color:var(--text-primary); }
-    [data-testid="stSidebar"] .stMarkdown h3, [data-testid="stSidebar"] .stSubheader {
+    [data-testid="stSidebar"] {{ background:var(--bg-surface) !important; border-right:1px solid var(--border-default); }}
+    [data-testid="stSidebar"] .stMarkdown {{ color:var(--text-secondary); }}
+    [data-testid="stSidebar"] .stMarkdown h2 {{ font-size:0.9rem; font-weight:700; color:var(--text-primary); }}
+    [data-testid="stSidebar"] .stMarkdown h3, [data-testid="stSidebar"] .stSubheader {{
         font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-top:0.6rem;
-    }
-    [data-testid="stSidebar"] hr { border:none; height:1px; background:var(--border-default); margin:0.8rem 0; }
+    }}
+    [data-testid="stSidebar"] hr {{ border:none; height:1px; background:var(--border-default); margin:0.8rem 0; }}
     [data-testid="stSidebar"] .stSelectbox label, [data-testid="stSidebar"] .stRadio label,
     [data-testid="stSidebar"] .stDateInput label, [data-testid="stSidebar"] .stTextInput label,
-    [data-testid="stSidebar"] .stFileUploader label, [data-testid="stSidebar"] .stCheckbox label {
+    [data-testid="stSidebar"] .stFileUploader label, [data-testid="stSidebar"] .stCheckbox label,
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] p,
+    [data-testid="stSidebar"] .stCheckbox p {{
         color:var(--text-secondary) !important; font-weight:500; font-size:0.8rem;
-    }
-    [data-testid="stSidebar"] [data-testid="stMetric"] {
+    }}
+    [data-testid="stSidebar"] [data-testid="stMetric"] {{
         background:var(--bg-raised); border-radius:var(--radius); padding:0.6rem 0.8rem; border:1px solid var(--border-subtle);
-    }
+    }}
 
     /* ── Tabs ── */
-    .stTabs [data-baseweb="tab-list"] {
+    .stTabs [data-baseweb="tab-list"] {{
         gap:0; background:transparent; border-radius:0; padding:0; border:none;
         border-bottom:1px solid var(--border-default);
-    }
-    .stTabs [data-baseweb="tab"] {
+    }}
+    .stTabs [data-baseweb="tab"] {{
         background:transparent; border-radius:0; padding:0.65rem 1.2rem;
         font-weight:500; font-size:0.82rem; color:var(--text-muted); border:none;
         border-bottom:2px solid transparent; transition: all var(--transition); white-space:nowrap;
-    }
-    .stTabs [data-baseweb="tab"]:hover { color:var(--text-secondary); }
-    .stTabs [aria-selected="true"] {
+    }}
+    .stTabs [data-baseweb="tab"]:hover {{ color:var(--text-secondary); }}
+    .stTabs [aria-selected="true"] {{
         background:transparent !important; color:var(--accent-hover) !important;
         border-bottom:2px solid var(--accent) !important; box-shadow:none;
-    }
-    .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
+    }}
+    .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {{ display:none; }}
 
-    /* ── Section Headers ── */
-    .stMarkdown h2, .stSubheader { color:var(--text-primary) !important; font-weight:600; font-size:1.1rem; margin:1rem 0 0.5rem; }
-    .stMarkdown h3 { color:var(--text-primary); font-weight:600; font-size:0.95rem; }
-    .stMarkdown h4 { color:var(--text-secondary); font-weight:600; font-size:0.85rem; }
+    /* ── Section Headers & Text ── */
+    .stMarkdown p, .stMarkdown li {{ color:var(--text-secondary); }}
+    .stMarkdown strong {{ color:var(--text-primary); }}
+    .stMarkdown h2, .stSubheader {{ color:var(--text-primary) !important; font-weight:600; font-size:1.1rem; margin:1rem 0 0.5rem; }}
+    .stMarkdown h3 {{ color:var(--text-primary); font-weight:600; font-size:0.95rem; }}
+    .stMarkdown h4 {{ color:var(--text-secondary); font-weight:600; font-size:0.85rem; }}
+    .stSelectbox label, .stTextInput label, .stTextArea label, .stDateInput label, .stSlider label, .stRadio label, .stCheckbox label {{
+        color:var(--text-secondary) !important;
+    }}
 
-    /* ── Inputs ── */
+    /* ── Inputs & Popovers ── */
     .stSelectbox > div > div, .stTextInput > div > div > input,
-    .stTextArea > div > div > textarea, .stDateInput > div > div > input {
+    .stTextArea > div > div > textarea, .stDateInput > div > div > input,
+    [data-testid="stFileUploaderDropzone"] {{
         background-color:var(--bg-raised) !important; border:1px solid var(--border-default) !important;
         border-radius:8px !important; color:var(--text-primary) !important; transition: border-color var(--transition);
-    }
+    }}
+    .stSelectbox [data-baseweb="select"] span,
+    .stSelectbox [data-baseweb="select"] div,
+    [data-testid="stFileUploaderDropzone"] * {{
+        color:var(--text-primary) !important;
+    }}
+    [data-baseweb="popover"], [data-baseweb="menu"] {{
+        background-color:var(--bg-surface) !important;
+        border:1px solid var(--border-default) !important;
+        color:var(--text-primary) !important;
+    }}
+    [data-baseweb="menu"] li, [role="option"] {{
+        background-color:var(--bg-surface) !important;
+        color:var(--text-primary) !important;
+    }}
+    [role="option"]:hover {{
+        background-color:var(--bg-raised) !important;
+    }}
     .stSelectbox > div > div:focus-within, .stTextInput > div > div > input:focus,
-    .stTextArea > div > div > textarea:focus {
+    .stTextArea > div > div > textarea:focus {{
         border-color:var(--border-focus) !important; box-shadow:0 0 0 2px rgba(99,102,241,0.12) !important;
-    }
-    .stSlider > div > div > div > div { background:var(--accent) !important; }
+    }}
+    .stSlider [data-baseweb="slider"] [role="slider"] {{ background-color:var(--accent) !important; border-color:var(--accent) !important; }}
 
     /* ── Metric ── */
-    [data-testid="stMetric"] { background:var(--bg-surface); border:1px solid var(--border-default); border-radius:var(--radius); padding:0.7rem 0.9rem; }
-    [data-testid="stMetricValue"] { color:var(--text-primary); font-weight:700; }
-    [data-testid="stMetricLabel"] { color:var(--text-secondary); }
+    [data-testid="stMetric"] {{ background:var(--bg-surface); border:1px solid var(--border-default); border-radius:var(--radius); padding:0.7rem 0.9rem; }}
+    [data-testid="stMetricValue"] {{ color:var(--text-primary); font-weight:700; }}
+    [data-testid="stMetricLabel"] {{ color:var(--text-secondary); }}
 
-    /* ── Expander ── */
-    .streamlit-expanderHeader { background:var(--bg-raised) !important; border-radius:var(--radius) !important; font-weight:500; border:1px solid var(--border-default); color:var(--text-primary); }
-    .streamlit-expanderContent { background:var(--bg-surface); border:1px solid var(--border-default); border-top:none; border-radius:0 0 var(--radius) var(--radius); }
-    .stDataFrame { border-radius:var(--radius); overflow:hidden; border:1px solid var(--border-default); }
-    hr { border:none; height:1px; background:var(--border-default); margin:1rem 0; }
-    .stSpinner > div { border-top-color:var(--accent) !important; }
+    /* ── Expander & Alerts ── */
+    [data-testid="stExpander"] {{
+        background:var(--bg-surface); border:1px solid var(--border-default); border-radius:var(--radius);
+    }}
+    [data-testid="stExpander"] summary,
+    .streamlit-expanderHeader {{ background:var(--bg-raised) !important; border-radius:var(--radius) !important; font-weight:500; border:1px solid var(--border-default); color:var(--text-primary) !important; }}
+    .streamlit-expanderContent {{ background:var(--bg-surface); border:1px solid var(--border-default); border-top:none; border-radius:0 0 var(--radius) var(--radius); }}
+    [data-testid="stAlert"] {{ background:var(--bg-surface) !important; color:var(--text-primary) !important; border:1px solid var(--border-default); }}
+    .stDataFrame {{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--border-default); }}
+    hr {{ border:none; height:1px; background:var(--border-default); margin:1rem 0; }}
+    .stSpinner > div {{ border-top-color:var(--accent) !important; }}
+
+    /* ── Plotly theme adaptation ── */
+    .js-plotly-plot .gtitle, .js-plotly-plot .xtitle, .js-plotly-plot .ytitle, .js-plotly-plot .legendtext, .js-plotly-plot .cbtitle {{
+        fill:var(--text-primary) !important;
+    }}
+    .js-plotly-plot .xtick text, .js-plotly-plot .ytick text, .js-plotly-plot .cbtick text {{
+        fill:var(--text-secondary) !important;
+    }}
+    .js-plotly-plot .gridlayer path {{
+        stroke:var(--border-default) !important;
+    }}
 
     /* ── Toast ── */
-    .toast {
+    .toast {{
         position:fixed; top:20px; right:20px; background:var(--bg-raised); color:var(--text-primary);
         padding:0.7rem 1.2rem; border-radius:var(--radius); border:1px solid var(--border-default);
         box-shadow:var(--shadow-lg); z-index:99999; animation:slideIn 0.3s ease-out; font-weight:500; font-size:0.82rem;
-    }
+    }}
 
     /* ── Status Pill ── */
-    .status-pill {
+    .status-pill {{
         display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:6px;
         font-size:0.7rem; font-weight:600; letter-spacing:0.3px;
-    }
-    .status-pill.active { background:rgba(34,197,94,0.08); color:var(--green); border:1px solid rgba(34,197,94,0.12); }
+    }}
+    .status-pill.active {{ background:rgba(34,197,94,0.08); color:var(--green); border:1px solid rgba(34,197,94,0.12); }}
 
     /* ── Timeline ── */
-    .timeline-step { display:flex; align-items:flex-start; gap:12px; padding:8px 0; }
-    .timeline-num {
+    .timeline-step {{ display:flex; align-items:flex-start; gap:12px; padding:8px 0; }}
+    .timeline-num {{
         flex-shrink:0; width:26px; height:26px; border-radius:7px;
         background:var(--accent-dim); color:var(--accent-hover); display:flex; align-items:center; justify-content:center;
         font-weight:700; font-size:0.75rem; border:1px solid rgba(99,102,241,0.15);
-    }
-    .timeline-text { color:var(--text-secondary); font-size:0.85rem; line-height:1.5; padding-top:2px; }
-    .timeline-text strong { color:var(--text-primary); }
+    }}
+    .timeline-text {{ color:var(--text-secondary); font-size:0.85rem; line-height:1.5; padding-top:2px; }}
+    .timeline-text strong {{ color:var(--text-primary); }}
 
-    @media (max-width: 768px) {
-        .metric-value { font-size:1.3rem; }
-        .app-header h1 { font-size:1rem; }
-        .glass-card, .feature-card { padding:0.9rem; }
-    }
+    @media (max-width: 768px) {{
+        .metric-value {{ font-size:1.3rem; }}
+        .app-header h1 {{ font-size:1rem; }}
+        .glass-card, .feature-card {{ padding:0.9rem; }}
+    }}
     </style>
     """, unsafe_allow_html=True)
 
@@ -307,7 +413,10 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-inject_custom_css()
+if 'dark_mode' not in st.session_state:
+    st.session_state.dark_mode = False
+
+inject_custom_css(st.session_state.dark_mode)
 
 # Configure Groq API
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
@@ -1397,7 +1506,7 @@ def main():
         """, unsafe_allow_html=True)
         
         # Dark mode toggle
-        st.session_state.dark_mode = st.checkbox(" Dark Mode", value=st.session_state.dark_mode)
+        st.checkbox(" Dark Mode", key="dark_mode")
         
         st.markdown("---")
         
@@ -1605,11 +1714,13 @@ def main():
             
             # Period Comparison
             st.subheader("Period Comparison")
-            comparison_period = st.select_slider(
+            comparison_period = st.segmented_control(
                 "Compare to:",
                 options=['month', 'quarter', 'year'],
-                value='month'
-            )
+                default='month',
+                format_func=str.title,
+                key="comparison_period"
+            ) or 'month'
             
             comparison = calculate_period_comparison(df, comparison_period)
             
